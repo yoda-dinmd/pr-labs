@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package broker;
+
+option java_multiple_files = true;
+option java_package = "broker.grpc";
+
+import "google/protobuf/timestamp.proto";
+
+service Broker {
+  // One request, one answer
+  rpc Publish (PublishRequest) returns (PublishReply);
+
+  // One request, a stream of answers
+  rpc Subscribe (SubscribeRequest) returns (stream Message);
+
+  // The topics, and their sizes
+  rpc ListTopics (ListTopicsRequest) returns (ListTopicsReply);
+}
+
+message PublishRequest {
+  string topic = 1;
+  string sender = 2;
+  string body = 3;
+}
+
+message PublishReply {
+  int64 id = 1;
+  google.protobuf.Timestamp time = 2;
+}
+
+message SubscribeRequest {
+  string topic = 1;
+}
+
+message ListTopicsRequest {
+  // Empty request
+}
+
+message ListTopicsReply {
+  // Map of topic names to their current message count/size
+  map<string, int64> topics = 1;
+}
+
+message Message {
+  int64 id = 1;
+  string topic = 2;
+  string sender = 3;
+  string body = 4;
+  google.protobuf.Timestamp time = 5;
+}
