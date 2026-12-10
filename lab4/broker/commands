@@ -1,0 +1,8 @@
+cd broker
+mvn clean package
+
+# Part 1 (HTTP, default port 8080; auto-loads ./tokens.json, or add --no-auth)
+java -jar target/message-broker-1.0-SNAPSHOT.jar --mode http --port 8080
+
+# Part 2 (gRPC, default port 50051; auto-loads ./tokens.json, or add --no-auth)
+java -jar target/message-broker-1.0-SNAPSHOT.jar --mode grpc --port 50051
