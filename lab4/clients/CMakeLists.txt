@@ -42,7 +42,10 @@ foreach(target publisher subscriber)
 endforeach()
 
 # Part 2 (gRPC): enabled automatically when Protobuf and gRPC dev packages are installed
-find_package(Protobuf QUIET)
+find_package(Protobuf CONFIG QUIET)
+if(NOT Protobuf_FOUND)
+    find_package(Protobuf QUIET)
+endif()
 find_package(gRPC CONFIG QUIET)
 find_program(PROTOC_BIN protoc)
 find_program(GRPC_CPP_PLUGIN grpc_cpp_plugin)
